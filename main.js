@@ -199,4 +199,26 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+
+  // 9. "Inicio" y "Volver arriba": suben al tope sin dejar #parallax en la URL
+  function clearHash() {
+    try {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    } catch (err) {
+      /* algunos navegadores bloquean replaceState al abrir el archivo directo (file://) */
+    }
+  }
+
+  document.querySelectorAll('a[href="#parallax"]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      clearHash();
+    });
+  });
+
+  // Si alguien abre la web con #parallax en el link, también se limpia
+  if (window.location.hash === '#parallax') {
+    clearHash();
+  }
 });
