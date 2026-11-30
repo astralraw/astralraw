@@ -994,3 +994,17 @@ body {
     font-size: 0.72rem;
   }
 }
+
+/* Perfil de Instagram en cada foto del portafolio */
+.project-tags a {
+  color: #38bdf8;
+  text-decoration: none;
+  margin-left: 6px;
+  transition: color 0.3s ease;
+}
+
+.project-tags a:hover,
+.project-tags a:focus-visible {
+  color: #7dd3fc;
+  text-decoration: underline;
+}
